@@ -1,0 +1,5 @@
+.secret
+.secret/**/*
+**/*.input
+.vscode
+**/.vscode/*
