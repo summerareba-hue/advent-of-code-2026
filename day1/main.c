@@ -17,7 +17,7 @@ int main(void) {
     int file_not_found = ENOENT;
     int no_error = 0;
 
-    const char* in_filename = "input_day_1.txt";
+    const char* in_filename = "day1.input";
     const char* mode = "r";
 
     // error value
