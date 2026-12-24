@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdbool.h>
-#include "utils.h"
+#include "areba_utils.h"
 
 FILE* download_input_file(unsigned short puzzle_id) {
     // input validaton;

@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdbool.h>
-#include "../utils/utils.h"
+#include "../areba-utils/areba_utils.h"
 
 int main(void) {
     // day1 puzle ID is 1.
