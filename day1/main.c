@@ -64,7 +64,7 @@ int main(void) {
         const char* url = "https://adventofcode.com/2026/day/1/input";
         const char* download_filename = in_filename;
 
-        // Buffer for command string charachters, let's say up to 120 chars allowed
+        // Buffer for command string charachters, let's say up to 170 chars allowed
         char command_buf[170];
         // Sprintf writes to this var, total length of strings, regardless of buffer size.
         int data_len = snprintf(command_buf, sizeof(command_buf), command_fmt, cookies_file_path, url, download_filename);
@@ -77,7 +77,7 @@ int main(void) {
 
         printf("Downloading from url: %s\n", url);
         if (!system(NULL)) {
-            printf("Fatal Error: Command processor nto found!\n");
+            printf("Fatal Error: Command processor not found!\n");
             goto cleanup;
         }
 
