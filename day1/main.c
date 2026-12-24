@@ -5,14 +5,6 @@
 #include <stdbool.h>
 
 int main(void) {
-    /**
-     * Fetch url content from advent of code
-     * 1. format system commands
-     * 2. send request
-     * 3. handle request failures
-     * 4. validate response into a text string
-     */
-    
     // Parameters for pre-existing input file download.
     int file_not_found = ENOENT;
     int no_error = 0;
@@ -52,13 +44,50 @@ int main(void) {
 
     // Using wget syscommand to download from advent of code.
     download_input_file:
+        // variables for downloading input file
+        const char* cookies_var = "ADVENT_COOKIES";
+
+        // Inform user we are starting a download from network operation.
+        puts("File not found.");
+        puts("Checking Advent of Code connection details...\n"); 
+        
+        // Read environment for location of site cookies
+        const char* env_ptr = getenv(cookies_var);
+        if(env_ptr == NULL){
+            printf("Environment variable %s not found\n", cookies_var);
+            goto cleanup;
+        }
+
+        // Format wget command (non-interactive downloader from GNU)
+        const char* command_fmt = "wget --load-cookies %s %s --output-document %s";
+        const char* cookies_file_path = env_ptr;
         const char* url = "https://adventofcode.com/2026/day/1/input";
-        printf("File not found.\n\t Downloading advent of code day1 at %s\n", url);
-        printf("\t Writing file '%s'.\n", in_filename);
+        const char* download_filename = in_filename;
+
+        // Buffer for command string charachters, let's say up to 120 chars allowed
+        char command_buf[170];
+        // Sprintf writes to this var, total length of strings, regardless of buffer size.
+        int data_len = snprintf(command_buf, sizeof(command_buf), command_fmt, cookies_file_path, url, download_filename);
+        
+        // check that data was not truncated
+        if (strlen(command_buf) < data_len) {
+            printf("Program Error: Command Buffer has truncated data.\n%s\n", command_buf);
+            goto cleanup;
+        }
+
+        printf("Downloading from url: %s\n", url);
+        if (!system(NULL)) {
+            printf("Fatal Error: Command processor nto found!\n");
+            goto cleanup;
+        }
+
+        // SYSCall GNU Wget for downloading 
+        system("echo \"Using system installed GNU wget tools\"");
+        system(command_buf);
 
     // Validate the contents of input file local copy.
     validate_content:
-        puts("File exists\n\tContent validation executing...");
+        puts("File found. \nPreparing content validation...");
 
     // cleanup any heap allocated memory.
     cleanup:
