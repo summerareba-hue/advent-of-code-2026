@@ -16,17 +16,17 @@ int main(void) {
     int err_capture = 0;
 
     // filestream pointer
-    FILE* streamptr = NULL;
+    FILE* file_ptr = NULL;
 
     // Inform user that we're searching for this file.
     printf("Searching current directory for file: '%s'\n", in_filename);
 
     // open expected input file location and capture any error state.
-    streamptr = fopen(in_filename, mode);
+    file_ptr = fopen(in_filename, mode);
     err_capture = errno;
 
     // file was successfully found, goto validate_content.
-    if (err_capture == no_error & streamptr != NULL){
+    if (err_capture == no_error & file_ptr != NULL){
         goto validate_content;
     }
 
@@ -36,9 +36,9 @@ int main(void) {
     }
 
     // Inform user of error state and go to cleanup;
-    if (err_capture != no_error | streamptr == NULL){
+    if (err_capture != no_error | file_ptr == NULL){
         char* err_message = strerror(err_capture);
-        printf("An Error occurred while trying to open file: '%s'\n\tERROR: %s\n", in_filename, err_message);
+        printf("An Error occurred while trying to open file: '%s'\nERROR: %s\n", in_filename, err_message);
         goto cleanup;
     }
 
@@ -85,16 +85,39 @@ int main(void) {
         system("echo \"Using system installed GNU wget tools\"");
         system(command_buf);
 
+        // Confirm download was successful, open file_ptr to downloaded input file
+        file_ptr = fopen(in_filename, mode);
+        err_capture = errno;
+        if (file_ptr == NULL){
+            char* err_message = strerror(err_capture);
+            printf("An Error occurred while trying to open file: '%s'\nERROR: %s\n", in_filename, err_message);
+            goto cleanup;
+        }
+
+        puts("Download confirmed.");
+
     // Validate the contents of input file local copy.
     validate_content:
-        puts("File found. \nPreparing content validation...");
+        puts("File found. \n Checking contents...");
+        // Confirm file content is non-empty;
+        fseek(file_ptr, 0, SEEK_END);
+        int position = ftell(file_ptr);
+
+        // If SEEK_END ends at position 0, then file is empty
+        if(position == 0){
+            // DEBUG: non-fatal, but log empty file.
+            printf("\tWARNING: Input File %s contents are empty.", in_filename);
+        }
+
+        // Inform user that file is ready.
+        puts("Input File is ready to be used.");
 
     // cleanup any heap allocated memory.
     cleanup:
         // heap-allocated pointers
         // close open files
-        if(streamptr != NULL){
-            fclose(streamptr);
+        if(file_ptr != NULL){
+            fclose(file_ptr);
         }
         
     return EXIT_SUCCESS;
