@@ -1,63 +1,14 @@
 #include <stdlib.h>
-#include <errno.h>
 #include <stdio.h>
-#include <string.h>
-#include <stdbool.h>
-#include "../areba-utils/areba_utils.h"
-#include <limits.h>
+#include "advent1.h"
 
 int main(void) {
-    // day1 puzle ID is 1.
-    const short puzzle_id = 1;
-    FILE* input_file_ptr = download_input_file(puzzle_id);
-    
-    // Calculated expected decimal digit / char count of largest possible integer;
-    int max_digits = snprintf(NULL, 0, "%d", INT_MAX);
-    // size for maximal chars in an integer, plus 1 for \n null terminator
-    int buff_size = max_digits + 1;
-    char read_buf[buff_size];
-
-    // For readability, sharing the pointer value
-    FILE* fstream = input_file_ptr;
-
-    // Reset fileptr to beginning;
-    rewind(fstream);
-
-    // Begin line by line processing
-    puts("Processing integers from input file into memory");
-    do {
-
-        // Get next read_buf from file stream
-        fgets(read_buf, sizeof(read_buf), fstream);
-
-        // Check for error indicator
-        if(ferror(fstream) | read_buf == NULL){
-            puts("ERROR: Input File 'error' indicator set during read line by line.");
-            goto cleanup;
-        }
-
-        int end = strlen(read_buf)-1;
-        //printf("END = %c", read_buf[end])
-        if (read_buf[end] == '\n' | read_buf[end] == '\r'){
-            read_buf[end] = '\0';
-        }
-
-        printf("|%s|\n",read_buf);
-
-        // continue while line is available and fstream is not EOF
-    } while (read_buf != NULL && feof(fstream) == 0);
-
-    puts("Finish processing file");
-
-    // cleanup any heap allocated memory.
-    cleanup:
-        if(input_file_ptr != NULL){
-           int err_capture = fclose(input_file_ptr);
-           if (err_capture != no_error) {
-                puts("WARNING: FAILED TO CLOSE INPUT FILE.");
-                return EXIT_FAILURE;
-           }
-        }
-
+    // downloads and formats input from advent of code
+    int* input = create_input_array();
+    // using long since multiplying two large integers can exceed integer size
+    long result = solution(input);
+    // display program result to myself
+    printf("PROGRAM RESULT: %ld", result);
+    // success!
     return EXIT_SUCCESS;
 };
