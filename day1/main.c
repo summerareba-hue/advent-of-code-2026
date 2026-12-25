@@ -1,6 +1,6 @@
 #include <stdlib.h>
 #include <stdio.h>
-#include "advent1.h"
+#include "./advent1.h"
 
 int main(void) {
     // downloads and formats input from advent of code

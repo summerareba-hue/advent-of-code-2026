@@ -1,10 +1,18 @@
 #include <stdlib.h>
-#include <errno.h>
 #include <stdio.h>
 #include <string.h>
-#include <stdbool.h>
 #include "../areba-utils/areba_utils.h"
+#include "advent1.h"
 #include <limits.h>
+
+long solution(const int * const input_arr) {
+    puts("TBD");
+
+
+    cleanup:
+        // if no value was generated, exit failure;
+        exit(EXIT_FAILURE);
+}
 
 int* create_input_array() {
         // day1 puzle ID is 1.
