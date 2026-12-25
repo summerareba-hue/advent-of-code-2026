@@ -5,16 +5,18 @@
 #include "advent1.h"
 #include <limits.h>
 
-long solution(const int * const input_arr) {
-    puts("TBD");
+long solution(PuzzleInput* in) {
+    int* numbers = in->data;
 
+    for(int i=0; i < in->size; i++){
+        int value = numbers[i];
+        printf("NUM: %d\n", value);
+    }
 
-    cleanup:
-        // if no value was generated, exit failure;
-        exit(EXIT_FAILURE);
+    return 0;
 }
 
-int* create_input_array() {
+PuzzleInput* create_input_array() {
         // day1 puzle ID is 1.
     const short puzzle_id = 1;
     FILE* input_file_ptr = download_input_file(puzzle_id);
@@ -77,6 +79,9 @@ int* create_input_array() {
     } while (read_buf != NULL && feof(fstream) == 0);
 
     puts("Finish processing file.");
+    PuzzleInput* return_ptr = calloc(1, sizeof(PuzzleInput));
+    return_ptr->data = input_values;
+    return_ptr->size = arr_size;
 
     // cleanup any heap allocated memory.
     cleanup:
@@ -87,4 +92,6 @@ int* create_input_array() {
                 exit(EXIT_FAILURE);
            }
         }
+
+    return return_ptr;
 }
