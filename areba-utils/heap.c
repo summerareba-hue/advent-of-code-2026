@@ -1,11 +1,9 @@
 // Library Imports
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
 
 // Local Imports
 #include "./heap.h"
-
 
 NodeRef getNode(Heap* heap_ptr, int node_pos) {
     NodeRef node_ref;
@@ -17,8 +15,8 @@ NodeRef getNode(Heap* heap_ptr, int node_pos) {
     }
  
     // Validate that this relative position exists in the tree
-    if (node_pos > heap_ptr->size) {
-        printf("ERROR: %d is outside of the heap bounds (max size %d)", node_pos, heap_ptr->size);
+    if (node_pos > heap_ptr->count) {
+        printf("ERROR: %d is outside of the heap bounds (max count %d)", node_pos, heap_ptr->count);
     }
 
     // Node reference struct to differentiate from integer value itself
@@ -35,7 +33,7 @@ int getRelativeNodePos(NodeRelationType type, int origin_pos) {
 
     // Parent Node in a tree 
     if (type == PARENT) {
-        relative_node_pos = floor(origin_pos/2);
+        relative_node_pos = origin_pos/2;
     }
 
     // Left Node in a tree
@@ -52,8 +50,31 @@ int getRelativeNodePos(NodeRelationType type, int origin_pos) {
     return relative_node_pos;
 }
 
+int getTreeHeight(Heap* heap_ptr) {
+    // Array position of final leaf node
+    int end = heap_ptr->count;
+    // Track current arr position, starting at the end
+    int curr = end;
+    // Count number of edges/jumps
+    int jumps = 0;
+
+    // Loop until current position is top node (position 0)
+    while (curr > 0) {
+        int prev = curr;
+        curr = getRelativeNodePos(PARENT, curr);
+        jumps++;
+        printf("curr: %d, parent: %d", prev, curr);
+    }
+    
+    // Height of tree is equal to number of edges
+    int height = jumps - 1;
+    return height;
+}
+
 void print_heap(Heap* heap_ptr) {
     int data = *(heap_ptr->data_ptr);
-    int size = heap_ptr->size;
-    printf("%d first value %d is size\n", data, size);
+    int count = heap_ptr->count;
+    int height = getTreeHeight(heap_ptr);
+    printf("%d first value %d is count\n", data, count);
+    printf("%d is the tree height\n", height);
 }

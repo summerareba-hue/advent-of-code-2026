@@ -8,11 +8,11 @@ typedef enum {
     RIGHT_CHILD
 } NodeRelationType;
 
-// Heap contains data array, and the 'heap-size' 
+// Heap contains data array, and the 'heap-count' 
 typedef struct {
     int* data_ptr;
-    // Heap size is always <= len(arr)
-    int size;
+    // Heap count is always <= len(arr)
+    int count;
 } Heap;
 
 // NodeRef is for convience, not a ptr to actual heap elements

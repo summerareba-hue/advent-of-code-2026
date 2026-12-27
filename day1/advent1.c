@@ -16,7 +16,7 @@ long solution(PuzzleInput* in) {
     // Build heap struct
     Heap* heap_ptr = calloc(1, sizeof(Heap));
     heap_ptr->data_ptr = arr;
-    heap_ptr->size = arr_len;
+    heap_ptr->count = arr_len;
 
     print_heap(heap_ptr);
 
