@@ -10,7 +10,9 @@
 #include "./advent1.h"
 
 long solution(PuzzleInput* in) {
-    int arr[] = {16, 14, 10, 8, 7, 9, 3, 2, 4, 1};
+    int arr[] = {16, 14, 10, 8, 7, 9, 3, 2, 4, 1,
+        -1,-1,-1,
+        2, 4, 1,-1,-1,-1,2, 4, 2, 4, 1,-1,-1,-1,2, 4};
     int arr_len = sizeof(arr)/sizeof(int);
 
     // Build heap struct

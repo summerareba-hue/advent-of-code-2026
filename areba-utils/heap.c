@@ -1,6 +1,8 @@
 // Library Imports
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
+#include <string.h>
 
 // Local Imports
 #include "./heap.h"
@@ -66,24 +68,49 @@ int getTreeHeight(Heap* heap_ptr) {
         int prev = curr;
         curr = getRelativeNodePos(PARENT, curr);
         jumps++;
-        printf("curr: %d, parent: %d ", prev, curr);
     }
 
     // Height of tree is equal to number of edges
     int height = jumps;
-    printf("\n HEIGHT: %d\n", height);
     return height;
 }
 
 void print_heap(Heap* heap_ptr) {
-    int tree_height = getTreeHeight(heap_ptr);
-    int end = heap_ptr->count;
 
-    // Primary Node at level-0
-    NodeRef current = getNodeRef(heap_ptr, 1);
-    do {
-        printf("Node pos:%d , value: %d\n", current.pos, current.value);
-        int next_pos = current.pos + 1;
-        current = getNodeRef(heap_ptr, next_pos);
-    } while (current.pos <= end);
+    puts("PRINTING TREE:\n");
+
+    // constants - node positions
+    const int max_pos = heap_ptr->count;
+    const int num_levels = getTreeHeight(heap_ptr);
+
+    // constants - formatting
+    const char* node_fmt = " <%d> ";
+    const int fmt_len = strlen(node_fmt);
+    const int max_width = fmt_len * pow(2, num_levels);
+
+    // Print in level order, formatted
+    for (int level = 0; level <= num_levels; level++) {
+        
+        // Calculate arr positions of first/last nodes
+        int start = pow(2, level);
+        int end = fmin(max_pos, pow(2, level + 1) - 1);
+
+        // Calculate formatting / padding of this level
+        int num_nodes = pow(2, level);
+        int level_width = num_nodes * fmt_len;
+        int left_padding = ((max_width - level_width)/2)/2;
+
+        // Print Padding
+        for(int i=0; i<=left_padding; i++){
+            printf("  ");
+        } 
+        // Print Nodes on this level
+        for (int pos = start; pos <= end; pos++) {
+            NodeRef node = getNodeRef(heap_ptr, pos);
+            printf(node_fmt, node.value);
+        }
+        // Print break for next level
+        puts("\n");
+    }
 }
+
