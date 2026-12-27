@@ -5,7 +5,7 @@
 // Local Imports
 #include "./heap.h"
 
-NodeRef getNode(Heap* heap_ptr, int node_pos) {
+NodeRef getNodeRef(Heap* heap_ptr, int node_pos) {
     NodeRef node_ref;
 
     // Validate this this is a real array index
@@ -19,8 +19,11 @@ NodeRef getNode(Heap* heap_ptr, int node_pos) {
         printf("ERROR: %d is outside of the heap bounds (max count %d)", node_pos, heap_ptr->count);
     }
 
+    // Node position conversion from 1-based to 0-based
+    int arr_indx = node_pos - 1;
+
     // Node reference struct to differentiate from integer value itself
-    node_ref.value = heap_ptr->data_ptr[node_pos];
+    node_ref.value = heap_ptr->data_ptr[arr_indx];
     node_ref.pos = node_pos;
 
     // Get node value and return it.
@@ -59,22 +62,28 @@ int getTreeHeight(Heap* heap_ptr) {
     int jumps = 0;
 
     // Loop until current position is top node (position 0)
-    while (curr > 0) {
+    while (curr > 1) {
         int prev = curr;
         curr = getRelativeNodePos(PARENT, curr);
         jumps++;
-        printf("curr: %d, parent: %d", prev, curr);
+        printf("curr: %d, parent: %d ", prev, curr);
     }
-    
+
     // Height of tree is equal to number of edges
-    int height = jumps - 1;
+    int height = jumps;
+    printf("\n HEIGHT: %d\n", height);
     return height;
 }
 
 void print_heap(Heap* heap_ptr) {
-    int data = *(heap_ptr->data_ptr);
-    int count = heap_ptr->count;
-    int height = getTreeHeight(heap_ptr);
-    printf("%d first value %d is count\n", data, count);
-    printf("%d is the tree height\n", height);
+    int tree_height = getTreeHeight(heap_ptr);
+    int end = heap_ptr->count;
+
+    // Primary Node at level-0
+    NodeRef current = getNodeRef(heap_ptr, 1);
+    do {
+        printf("Node pos:%d , value: %d\n", current.pos, current.value);
+        int next_pos = current.pos + 1;
+        current = getNodeRef(heap_ptr, next_pos);
+    } while (current.pos <= end);
 }

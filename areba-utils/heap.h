@@ -22,7 +22,7 @@ typedef struct {
 } NodeRef;
 
 // Returns a NodeRef that contains the 
-NodeRef getRelativeNode(Heap* heap_ptr, int node_pos);
+NodeRef getNodeRef(Heap* heap_ptr, int node_pos);
 // Returns int position of relative (left, right, parent)
 int getRelativeNodePos(NodeRelationType type, int origin_pos);
 // Returns tree height (log(n))
