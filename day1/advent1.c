@@ -1,18 +1,26 @@
+// Library Imports
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
-#include "../areba-utils/areba_utils.h"
-#include "advent1.h"
 #include <limits.h>
 
+// Local Imports
+#include "../areba-utils/network.h"
+#include "../areba-utils/heap.h"
+#include "./advent1.h"
+
 long solution(PuzzleInput* in) {
-    int* numbers = in->data;
+    int arr[] = {16, 14, 10, 8, 7, 9, 3, 2, 4, 1};
+    int arr_len = sizeof(arr)/sizeof(int);
 
-    for(int i=0; i < in->size; i++){
-        int value = numbers[i];
-        printf("NUM: %d\n", value);
-    }
+    // Build heap struct
+    Heap* heap_ptr = calloc(1, sizeof(Heap));
+    heap_ptr->data_ptr = arr;
+    heap_ptr->size = arr_len;
 
+    print_heap(heap_ptr);
+
+    // If nothing else, return 0;
     return 0;
 }
 
@@ -78,8 +86,10 @@ PuzzleInput* create_input_array() {
         // continue while line is available and fstream is not EOF
     } while (read_buf != NULL && feof(fstream) == 0);
 
+    // Build return ptr
     puts("Finish processing file.");
     PuzzleInput* return_ptr = calloc(1, sizeof(PuzzleInput));
+    // Set values for int arr data, and element count
     return_ptr->data = input_values;
     return_ptr->size = arr_size;
 

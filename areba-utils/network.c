@@ -1,9 +1,11 @@
+// Library Imports
 #include <stdlib.h>
 #include <errno.h>
 #include <stdio.h>
 #include <string.h>
-#include <stdbool.h>
-#include "areba_utils.h"
+
+// Local Imports
+#include "./network.h"
 
 FILE* download_input_file(unsigned short puzzle_id) {
     // input validaton;
